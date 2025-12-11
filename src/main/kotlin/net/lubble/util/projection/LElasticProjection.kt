@@ -116,6 +116,22 @@ interface LElasticProjection<T : BaseModel> {
         return operations.count(query, clazz) > 0
     }
 
+    /**
+     * Counts the number of entities matching the given specification.
+     *
+     * @param spec The specification containing search criteria and entity class.
+     * @return The total count of matching entities.
+     */
+    fun count(spec: BaseSpec.Elastic<T>): Long {
+        val clazz = spec.clazz
+        val query = spec.ofSearch().let {
+            CriteriaQueryBuilder(it)
+                .build()
+        }
+
+        return operations.count(query, clazz)
+    }
+
     private fun applySourceFilter(queryBuilder: CriteriaQueryBuilder, fields: Collection<String>?) {
         if (!fields.isNullOrEmpty()) {
             queryBuilder.withSourceFilter(
