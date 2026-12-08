@@ -111,6 +111,12 @@ class ControllerTest {
     }
 
     @Test
+    fun `bulk request rejects more ids than the cap`() {
+        assertThat(BulkIdRequest(List(BulkIdRequest.MAX_IDS) { "$it" }).ids).hasSize(BulkIdRequest.MAX_IDS)
+        org.junit.jupiter.api.assertThrows<IllegalArgumentException> { BulkIdRequest(List(BulkIdRequest.MAX_IDS + 1) { "$it" }) }
+    }
+
+    @Test
     fun `graph helpers build the expected responses`() {
         assertThat(graph.delete("1").message).isEqualTo("Silindi")
         assertThat(graph.paged(PageImpl(listOf(1), PageRequest.of(0, 1), 3), listOf("one")).meta.totalPages).isEqualTo(3)
