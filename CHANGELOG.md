@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/emirhannaneli/service-utils/compare/service-utils-v3.0.0...service-utils-v3.0.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* cap bulk ids and search terms, index bulk response lookup ([#7](https://github.com/emirhannaneli/service-utils/issues/7)) ([be97719](https://github.com/emirhannaneli/service-utils/commit/be977190c3b4f4cd58d82f947d89248974713d1c))
+
 ## [3.0.0](https://github.com/emirhannaneli/service-utils/compare/service-utils-v2.1.0...service-utils-v3.0.0) (2026-11-23)
 
 
