@@ -287,6 +287,8 @@ interface JPATool<T : BaseModel> {
         // Optimize edilmiş - string işlemleri önceden yapılıyor
         val terms = search.split(" ")
             .mapNotNull { it.trim().takeIf { it.isNotEmpty() } }
+            .take(MAX_SEARCH_TERMS)
+            .map { it.take(MAX_SEARCH_TERM_LENGTH) }
             .map { normalizeString(it) }
             .takeIf { it.isNotEmpty() }
             ?: return builder.conjunction() // Boş search için

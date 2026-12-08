@@ -2,9 +2,17 @@ package net.lubble.util.dto
 
 /**
  * Request body for bulk operations. Each id may be a pk or sk string
- * (resolved via LID.matches). Empty list is a no-op.
+ * (resolved via LID.matches). Empty list is a no-op; more than [MAX_IDS] ids is rejected.
  */
-data class BulkIdRequest(val ids: List<String> = emptyList())
+data class BulkIdRequest(val ids: List<String> = emptyList()) {
+    init {
+        require(ids.size <= MAX_IDS) { "Too many ids (max $MAX_IDS)" }
+    }
+
+    companion object {
+        const val MAX_IDS = 1000
+    }
+}
 
 /**
  * A single id that could not be processed in a bulk operation.

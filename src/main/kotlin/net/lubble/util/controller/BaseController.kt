@@ -8,6 +8,7 @@ import net.lubble.util.dto.BulkIdRequest
 import net.lubble.util.dto.BulkResponse
 import net.lubble.util.dto.BulkFailure
 import net.lubble.util.model.BaseModel
+import net.lubble.util.LK
 import net.lubble.util.model.ParameterModel
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
@@ -182,7 +183,12 @@ interface BaseController<C : Any, U : Any, R : RBase, P : ParameterModel> {
      * (by pk or sk via LID.matches); otherwise it is reported as failed/not_found.
      */
     fun bulkResponseOf(requested: List<String>, processed: Collection<BaseModel>): ResponseEntity<BulkResponse> {
-        val (success, missing) = requested.partition { id -> processed.any { it.matches(id) } }
+        // Index the processed entities once so the check is O(n + m) instead of O(n * m).
+        val pks = processed.mapTo(HashSet()) { it.pk }
+        val sks = processed.mapTo(HashSet()) { it.sk }
+        val (success, missing) = requested.partition { id ->
+            id.toLongOrNull()?.let { it in pks } ?: (LK(id) in sks)
+        }
         return ResponseEntity.ok(BulkResponse(success, missing.map { BulkFailure(it, "not_found") }))
     }
 

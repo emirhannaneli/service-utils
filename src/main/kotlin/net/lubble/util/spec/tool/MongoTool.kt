@@ -112,6 +112,8 @@ interface MongoTool<T : BaseModel> {
         val terms = search.split(" ")
             .map { it.trim().lowercase() }
             .filter { it.isNotEmpty() }
+            .take(MAX_SEARCH_TERMS)
+            .map { it.take(MAX_SEARCH_TERM_LENGTH) }
 
         if (terms.isEmpty()) return Criteria()
 
