@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.2](https://github.com/emirhannaneli/service-utils/compare/service-utils-v3.0.1...service-utils-v3.0.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* bulkResponseOf keeps using BaseModel.matches ([#9](https://github.com/emirhannaneli/service-utils/issues/9)) ([b275397](https://github.com/emirhannaneli/service-utils/commit/b2753971c890b40774aaa6105f10c1c565cc4e1e))
+
 ## [3.0.1](https://github.com/emirhannaneli/service-utils/compare/service-utils-v3.0.0...service-utils-v3.0.1) (2026-12-08)
 
 
