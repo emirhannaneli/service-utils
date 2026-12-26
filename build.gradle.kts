@@ -16,7 +16,7 @@ val springBootVersion = "4.1.3"
 // Jackson follows the version managed by the Spring Boot BOM above.
 val jacksonVersion = "3.1.8"
 val aspectjVersion = "1.9.27"
-val commonsLangVersion = "3.20.0"
+val commonsLangVersion = "3.21.0"
 val auth0JwtVersion = "4.6.2"
 val googleApiClientVersion = "2.9.2"
 val bouncyCastleVersion = "1.87"
