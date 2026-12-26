@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.3](https://github.com/emirhannaneli/service-utils/compare/service-utils-v3.0.2...service-utils-v3.0.3) (2026-12-26)
+
+
+### Build System
+
+* Gradle 9.9.4 and commons-lang3 3.21.0 (security) ([b54ae8a](https://github.com/emirhannaneli/service-utils/commit/b54ae8a1a32b3b970d045b8d2b92970cc477e724))
+* Gradle 9.9.4 and commons-lang3 3.21.0 (security) ([a48e564](https://github.com/emirhannaneli/service-utils/commit/a48e5642a515e803bff297d956ab9387dc4caa88))
+
 ## [3.0.2](https://github.com/emirhannaneli/service-utils/compare/service-utils-v3.0.1...service-utils-v3.0.2) (2026-12-08)
 
 
